@@ -1,0 +1,62 @@
+name: Verificar PWA
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium webkit
+      - name: Probar caché y cálculos en Chromium y WebKit
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory .. &
+          node <<'JS'
+          const {chromium,webkit}=require('playwright'), assert=require('node:assert/strict')
+          async function test(type,url){
+            const browser=await type.launch()
+            try {
+              const ctx=await browser.newContext({viewport:{width:390,height:844}})
+              const page=await ctx.newPage()
+              await page.goto(url)
+              await page.waitForSelector('#offline.ready',{timeout:20000})
+              assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+              assert.equal(await page.locator('tbody tr').count(),17)
+              if(type===chromium){
+                const session=await ctx.newCDPSession(page)
+                const result=await session.send('Page.getInstallabilityErrors')
+                console.log(result)
+                assert.deepEqual(result.installabilityErrors,[])
+              }
+              await ctx.setOffline(true)
+              await page.reload()
+              await page.waitForSelector('#offline.ready',{timeout:15000})
+              await page.selectOption('#preset','2')
+              await page.fill('#dist','10')
+              assert.equal(await page.innerText('#mm'),'50 mm')
+              assert.equal(await page.innerText('#obra'),'5 por mil · 5 líneas por metro')
+              await page.evaluate(async()=>{const c=await caches.open((await caches.keys()).find(k=>k.startsWith('fdc-pendientes-pages-')));await c.delete('./icon-192.png')})
+              await page.click('#offline')
+              await page.getByText(/Caché incompleta/).waitFor({timeout:15000})
+              await ctx.setOffline(false)
+              await page.click('#offline')
+              await page.waitForSelector('#offline.ready',{timeout:15000})
+              console.log(type.name(),url,'OK')
+            } finally {await browser.close()}
+          }
+          (async()=>{
+            for(const type of [chromium,webkit]) await test(type,'http://127.0.0.1:8765/fdc-pendientes/')
+            const url='https://martinfdc.github.io/fdc-pendientes/'
+            const r=await fetch(url)
+            console.log(url,r.status)
+            if(r.ok) await test(chromium,url)
+          })().catch(e=>{console.error(e);process.exitCode=1})
+          JS
