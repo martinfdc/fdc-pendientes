@@ -1,0 +1,33 @@
+name: Tuberías, terrazas y actualización
+on:
+  push:
+    branches: [main, update/pipes-terraces]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  funciones:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+          mkdir -p work/live-base
+          for file in index.html sw.js offline.js; do git show a118a699340a03500951ee42b7dfb5226d1ec4a4:$file > work/live-base/$file; done
+      - run: node tests/pwa.cjs
+        env:
+          BROWSER: ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-${{ matrix.browser }}
+          path: work/*.png
