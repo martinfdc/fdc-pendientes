@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#25332d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pendientes">
+<link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png">
+<title>FDC · Pendientes</title>
+<style> :root{color-scheme:light dark;--bg:#f3f4f0;--panel:#fff;--ink:#25332d;--muted:#68766e;--line:#dce3dc;--accent:#527b66}body.dark{--bg:#151c19;--panel:#202a25;--ink:#e5eee7;--muted:#a9b9ae;--line:#39483e;--accent:#9bc5aa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:32px 22px}header{display:flex;align-items:center;gap:16px;margin-bottom:28px}header button{margin-left:auto}h1,h2,p{margin:0}h1{font-size:30px;letter-spacing:-1px}small,label{color:var(--muted)}.logo{background:#25332d;color:white;border-radius:14px;padding:12px;font-size:28px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}h2{font-size:18px;margin-bottom:18px}label{display:block;margin:14px 0 6px}input,select,button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px}input,select{width:100%}button{cursor:pointer}button:hover,tr:hover{background:var(--bg)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.result{background:var(--bg);border-radius:14px;padding:20px;margin-top:20px}.big{font-size:48px;font-weight:650;letter-spacing:-2px;color:var(--accent)}.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}svg{width:100%;height:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:right;padding:10px 5px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}tbody tr{cursor:pointer}footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.6}.wide{width:100%;margin-top:12px}@media(max-width:760px){.layout{grid-template-columns:1fr}main{padding:18px 12px}.panel{padding:16px}}
+.panel,.pair>div,select,input,header>div{min-width:0}
+strong,.big,.meta{overflow-wrap:anywhere}
+#obra{color:var(--accent);font-weight:600;margin:10px 0}
+#offline{display:block;margin-top:6px;padding:4px 9px;font-size:12px}
+#offline.ready{color:var(--accent);border-color:currentColor}
+@media(max-width:520px){
+input,select{font-size:16px}
+header{gap:9px;margin-bottom:18px}header button{white-space:nowrap;padding:8px}
+h1{font-size:24px}.logo{padding:9px;font-size:24px}
+.big{font-size:36px}th,td{padding:9px 3px;font-size:12px}
+td:first-child{overflow-wrap:anywhere} .pair{gap:8px}
+}
+</style>
+<main>
+<header>
+<div class="logo">◿</div>
+<div>
+<h1>Pendientes</h1>
+<small>FDC · Herramientas de arquitectura</small>
+<button id="offline" aria-live="polite" title="Volver a comprobar">Verificando caché…</button>
+</div>
+<button id="theme" aria-label="Cambiar tema">◐ Tema</button>
+</header>
+<div class="layout">
+<section class="panel">
+<h2>Calculadora de desniveles</h2>
+<label for="preset">Aplicación</label>
+<select id="preset">
+</select>
+<div class="pair">
+<div>
+<label for="dist">Distancia horizontal (m)</label>
+<input id="dist" type="number" inputmode="decimal" min="0" step="any" value="8.5">
+</div>
+<div>
+<label for="slope">Pendiente</label>
+<input id="slope" type="number" inputmode="decimal" step="any" value="1">
+</div>
+</div>
+<label for="unit">Unidad de pendiente</label>
+<select id="unit">
+<option value="pct">Porcentaje (%)</option>
+<option value="mil">Por mil (‰)</option>
+<option value="deg">Grados (°)</option>
+</select>
+<label for="base">Cota inicial (m)</label>
+<input id="base" type="number" inputmode="decimal" step="any" value="0">
+<label for="direction">Sentido</label>
+<select id="direction">
+<option value="1">Ascendente</option>
+<option value="-1">Descendente</option>
+</select>
+<div class="result">
+<small>DESNIVEL TOTAL</small>
+<div class="big" id="cm">
+</div>
+<div class="meta">
+<span id="meters">
+</span>
+<span id="mm">
+</span>
+</div>
+<p id="obra">
+</p>
+<svg viewBox="0 0 320 140" role="img" aria-label="Perfil esquemático">
+<path d="M20 100 H280" stroke="currentColor" opacity=".3" stroke-dasharray="4 4"/>
+<path id="triangle" fill="#527b66" fill-opacity=".12"/>
+<path id="line" stroke="#527b66" stroke-width="2.5" fill="none"/>
+<text id="height" x="280" y="20" text-anchor="end" fill="currentColor" font-size="12"/>
+<text id="angle" x="150" y="65" text-anchor="middle" fill="currentColor" font-size="12"/>
+<path d="M20 110 V122 M280 110 V122 M20 116 H280" stroke="currentColor" opacity=".5"/>
+<text id="length" x="150" y="137" text-anchor="middle" fill="currentColor" font-size="12"/>
+</svg>
+<small>Perfil esquemático, no a escala.</small>
+</div>
+<div class="pair">
+<div>
+<label>Factor</label>
+<strong id="factor">
+</strong>
+</div>
+<div>
+<label>Equivalencias</label>
+<strong id="equiv">
+</strong>
+</div>
+<div>
+<label>Cota final</label>
+<strong id="final">
+</strong>
+</div>
+<div>
+<label>Desnivel por metro</label>
+<strong id="per">
+</strong>
+</div>
+</div>
+<button class="wide" id="copy">Copiar cálculo</button>
+</section>
+<section class="panel">
+<h2>Tabla de referencia</h2>
+<small>Seleccioná una fila para calcular. Una línea por metro equivale a 1 mm/m (1 ‰).</small>
+<label for="filter">Buscar aplicación</label>
+<input id="filter" placeholder="Ej. cubierta, sanitaria, rampa">
+<table>
+<thead>
+<tr>
+<th>Aplicación</th>
+<th>%</th>
+<th>‰</th>
+<th>Factor</th>
+<th>mm/m</th>
+</tr>
+</thead>
+<tbody id="rows">
+</tbody>
+</table>
+<footer>Valores orientativos, no mínimos normativos verificados para Bolivia. Verificar diámetros, cálculo hidráulico, normativa de accesibilidad y especificaciones del fabricante. El colector pluvial es horizontal; una bajante vertical no se expresa en porcentaje.</footer>
+</section>
+</div>
+<footer>FDC · Cálculos locales. Los datos ingresados quedan en este dispositivo.</footer>
+</main>
+<script>
+const data=[['Calle muy suave',.1],
+['Calle suave',.2],
+['Canaleta pluvial',.5],
+['Colector pluvial horizontal',1],
+['Cubierta plana (mín. orientativo)',1.5],
+['Cubierta plana (recomendada)',2],
+['Tubería sanitaria horizontal',2],
+['Piso de ducha',2],
+['Terraza exterior',2],
+['Pendiente transversal de calle',2.5],
+['Rampa peatonal suave',5],
+['Rampa accesible (ver normativa)',8],
+['Rampa vehicular suave',10],
+['Rampa vehicular',15],
+['Cubierta de chapa (ver fabricante)',10],
+['Cubierta de teja',30],
+['Teja colonial',40]];
+const $=id=>document.getElementById(id),f=n=>Number(n).toLocaleString('es-BO',{maximumFractionDigits:8});
+let last='pct',summary='';function ratio(){let n=Number($('slope').value);return last==='pct'?n/100:last==='mil'?n/1000:Math.tan(n*Math.PI/180)}
+function calc(){let r=ratio(),d=Number($('dist').value),b=Number($('base').value),sign=Number($('direction').value);
+$('copy').textContent='Copiar cálculo';
+$('copy').disabled=false;
+if(['dist','slope','base'].some(id=>$(id).value==='') || ![r*1000,d*r*1000,b+d*r*sign].every(Number.isFinite)||d<0||(last==='deg'&&Math.abs(Number($('slope').value))>=90)){ $('cm').textContent='Valor inválido';for(let id of ['meters','mm','factor','equiv','final','per','height','angle','length'])$(id).textContent='—';
+$('line').removeAttribute('d');
+$('triangle').removeAttribute('d');
+$('obra').textContent='';
+$('copy').disabled=true;summary='';return}let h=d*r*sign;
+const mil=f(r*1000);
+$('obra').textContent=mil+' por mil · '+mil+(Math.abs(r*1000)===1?' línea':' líneas')+' por metro'; $('cm').textContent=f(h*100)+' cm';
+$('meters').textContent=f(h)+' m';
+$('mm').textContent=f(h*1000)+' mm';
+$('factor').textContent=f(r);
+$('equiv').textContent=f(r*1000)+'‰ · '+f(Math.atan(r)*180/Math.PI)+'°';
+$('final').textContent=f(b+h)+' m';
+$('per').textContent=f(r*1000)+' mm/m';
+$('height').textContent='Δh '+f(h)+' m';
+$('angle').textContent=f(r*100)+'%';
+$('length').textContent=f(d)+' m';
+let y=h===0?100:35;
+let a=h<0?y:100,c=h<0?100:y;
+$('line').setAttribute('d',`M20 ${a} L280 ${c}`);
+$('triangle').setAttribute('d',`M20 ${a} L280 ${c} L280 100 L20 100 Z`);summary=`${f(d)} m × ${f(r)} × ${sign} = ${f(h)} m (${f(h*100)} cm); cota final ${f(b+h)} m · ${$('obra').textContent}`;
+}
+function choose(i){$('preset').value=i;last='pct';
+$('unit').value=last;
+$('slope').value=data[i][1];calc()}$('preset').innerHTML=data.map((x,i)=>`<option value="${i}">${x[0]} · ${f(x[1])}%</option>`).join('')+'<option value="custom">Personalizada</option>';
+$('preset').onchange=()=>{if($('preset').value!=='custom')choose(Number($('preset').value))};function rows(){let q=$('filter').value.toLowerCase();
+$('rows').innerHTML=data.map((x,i)=>x[0].toLowerCase().includes(q)?`<tr tabindex="0" data-i="${i}"><td>${x[0]}</td><td>${f(x[1])}</td><td>${f(x[1]*10)}</td><td>${f(x[1]/100)}</td><td>${f(x[1]*10)}</td></tr>`:'').join('');
+$('rows').querySelectorAll('tr').forEach(t=>{t.onclick=()=>choose(+t.dataset.i);t.onkeydown=e=>{if(e.key==='Enter')choose(+t.dataset.i)}})}$('filter').oninput=rows;for(let id of ['dist','base','direction'])$(id).oninput=calc;
+$('slope').oninput=()=>{$('preset').value='custom';calc()};
+$('unit').onchange=()=>{let r=ratio(),bad=$('slope').value===''||(last==='deg'&&Math.abs(+$('slope').value)>=90);last=$('unit').value;
+if(bad){$('slope').value='';calc();return}$('slope').value=Number((last==='pct'?r*100:last==='mil'?r*1000:Math.atan(r)*180/Math.PI).toPrecision(12));calc()};
+$('theme').onclick=()=>{document.body.classList.toggle('dark');try{localStorage.setItem('fdc-theme',document.body.classList.contains('dark')?'dark':'light')}catch(e){}};try{if(localStorage.getItem('fdc-theme')==='dark')document.body.classList.add('dark')}catch(e){}$('copy').onclick=async()=>{if(!summary)return;try{await navigator.clipboard.writeText(summary);
+$('copy').textContent='Copiado'}catch(e){prompt('Copiá el cálculo:',summary)}};rows();choose(3);
+</script>
+<script src="./offline.js"></script>
+</html>
