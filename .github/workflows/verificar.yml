@@ -7,7 +7,14 @@ permissions:
   contents: read
 jobs:
   prueba:
-    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022, macos-15]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v6
@@ -15,10 +22,10 @@ jobs:
           persist-credentials: false
       - run: |
           npm install --no-save playwright@1.56.1
-          npx playwright install --with-deps chromium webkit
+          if [[ $RUNNER_OS == Windows ]]; then npx playwright install chromium; else npx playwright install --with-deps chromium webkit; fi
       - name: Probar caché y cálculos en Chromium y WebKit
         run: |
-          python3 -m http.server 8765 --bind 127.0.0.1 --directory .. &
+          if [[ $RUNNER_OS == Linux ]]; then python3 -m http.server 8765 --bind 127.0.0.1 --directory .. & fi
           node <<'JS'
           const {chromium,webkit}=require('playwright'), assert=require('node:assert/strict')
           async function test(type,url){
@@ -43,8 +50,7 @@ jobs:
               await page.fill('#dist','10')
               assert.equal(await page.innerText('#mm'),'50 mm')
               assert.equal(await page.innerText('#obra'),'5 por mil · 5 líneas por metro')
-              await page.evaluate(async()=>{const c=await caches.open((await caches.keys()).find(k=>k.startsWith('fdc-pendientes-pages-')));await c.delete('./icon-192.png')})
-              await page.click('#offline')
+              await page.evaluate(async()=>{const c=await caches.open((await caches.keys()).find(k=>k.startsWith('fdc-pendientes-pages-')));if(!await c.delete('./icon-192.png'))throw Error('missing icon'); window.dispatchEvent(new Event('offline'))})
               await page.getByText(/Caché incompleta/).waitFor({timeout:15000})
               await ctx.setOffline(false)
               await page.click('#offline')
@@ -53,10 +59,10 @@ jobs:
             } finally {await browser.close()}
           }
           (async()=>{
-            for(const type of [chromium,webkit]) await test(type,'http://127.0.0.1:8765/fdc-pendientes/')
+            if(process.platform==='linux') for(const type of [chromium,webkit]) await test(type,'http://127.0.0.1:8765/fdc-pendientes/')
             const url='https://martinfdc.github.io/fdc-pendientes/'
             const r=await fetch(url)
             console.log(url,r.status)
-            assert.equal(r.status,200); for(const type of [chromium,webkit]) await test(type,url)
+            assert.equal(r.status,200); for(const type of (process.platform==='win32'?[chromium]:[chromium,webkit])) await test(type,url)
           })().catch(e=>{console.error(e);process.exitCode=1})
           JS
