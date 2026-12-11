@@ -32,11 +32,12 @@ self.addEventListener('activate', event => event.waitUntil((async () => {
   await self.clients.claim();
   for (const key of oldKeys) await caches.delete(key);
   // Legacy pages only verify caches on controllerchange; refresh them once.
-  await Promise.all(windows.map(client => {
+  // Do not await navigation inside activate: its fetch waits for activation.
+  windows.forEach(client => {
     const url = new URL(client.url);
     url.search = url.hash = '';
-    if (url.href === root || url.href === files[0]) return client.navigate(client.url).catch(() => {});
-  }));
+    if (url.href === root || url.href === files[0]) client.navigate(client.url).catch(() => {});
+  });
 })()));
 self.addEventListener('message', event => {
   if (event.data?.type !== 'check-fdc' || !event.ports[0]) return;

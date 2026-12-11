@@ -26,7 +26,7 @@ Es un tramo recto, con diámetro como altura vertical aproximada para pendientes
 
 Comparación de desniveles con 0,5 / 1 / 1,5 / 2 %. El 0,5 % es un escenario comparativo, no una recomendación general. Cada opción permite pasar a la calculadora descendente.
 
-- [RENISDA julio 2011, §3.6.4, p. 271](https://sihita.org/wp-content/uploads/2022/05/REG-Ins-Sanitarias-jul2011.pdf#page=272): terrazas y patios, mínimo 1 %. Confirmar edición y exigencias locales vigentes.
+- [RENISDA julio 2011, §3.6, punto 4, p. 271](https://sihita.org/wp-content/uploads/2022/05/REG-Ins-Sanitarias-jul2011.pdf#page=272): terrazas y patios, mínimo 1 %. Confirmar edición y exigencias locales vigentes.
 - [Century, área técnica](https://www.century-ceramica.it/en/area-tecnica/): mínimo 1,5 % para exteriores, formar pendiente en soporte.
 - [Schlüter, sistema de balcón A.1](https://eu.schluter.com/en-DE/balcony-assembly-a-1-covering-assembly-with-bonded-waterproofing-10201.html): soporte con pendiente 1,5–2 %.
 - [Tigre Bolivia, catálogo desagüe](https://tigrecombr-prod.s3.amazonaws.com/tigre.com.bo/files/catalogos-tecnicos/2019-09/Linea%20Desague.pdf): dimensiones de referencia de tuberías.
@@ -38,4 +38,5 @@ Revisión documental: 11/12/2026. El acabado antideslizante no autoriza reducir 
 Conservá la dirección y todos los archivos. No cambies id, scope o start_url del manifiesto para actualizar una instalación existente. La caché v4 incluye HTML, scripts, manifiesto e iconos. Al activar, elimina las cachés antiguas de esta app y recarga las ventanas existentes una vez para migrar también versiones antiguas. Se buscan cambios al abrir, recuperar conexión y volver a primer plano. Los valores válidos de tuberías y recorrido de terraza se guardan localmente.
 
 Para publicar cambios, actualizá la versión de caché en sw.js junto con los recursos, en una sola publicación. El service worker se activa después de descargar y verificar todos los recursos esenciales.
+
 
