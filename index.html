@@ -25,6 +25,11 @@ h1{font-size:24px}.logo{padding:9px;font-size:24px}
 .big{font-size:36px}th,td{padding:9px 3px;font-size:12px}
 td:first-child{overflow-wrap:anywhere} .pair{gap:8px}
 }
+
+a{color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}nav a{padding:10px 14px;border:1px solid var(--line);background:var(--panel);border-radius:10px;text-decoration:none;font-weight:600}
+section,#fdc-pipes{scroll-margin-top:16px}.table-scroll{overflow-x:auto}.colloquial{display:block;font-size:11px;font-weight:400;color:var(--muted)}.section-gap{margin-top:20px}.reading{line-height:1.65}.reading p+p{margin-top:12px}.reading summary{cursor:pointer;font-weight:600}.reading details{margin-top:18px}.reading ul{padding-left:22px}.reading li{margin:8px 0}.source-note{font-size:12px;color:var(--muted);margin-top:14px}.notice{border-left:3px solid var(--accent);padding:10px 14px;background:var(--bg);border-radius:0 10px 10px 0;margin-top:14px}.terrace-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}.terrace-card{padding:14px;background:var(--bg);border:1px solid var(--line);border-radius:12px}.terrace-card strong,.terrace-card span{display:block}.terrace-card strong{font-size:22px}.terrace-card small{display:block;margin-top:8px}.terrace-card button{margin-top:12px;width:100%}.terrace-card.caution{border-color:#af7745}#install-button[hidden]{display:none}
+@media(max-width:700px){.terrace-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#fdc-pipes input,#fdc-pipes select{font-size:16px}nav a{font-size:13px;padding:9px 10px}.colloquial{font-size:10px}}
 </style>
 <main>
 <header>
@@ -36,8 +41,9 @@ td:first-child{overflow-wrap:anywhere} .pair{gap:8px}
 </div>
 <button id="theme" aria-label="Cambiar tema">◐ Tema</button>
 </header>
+<nav aria-label="Herramientas"><a href="#calculator">Desniveles</a><a href="#fdc-pipes">Tuberías y cielo falso</a><a href="#terraces">Terrazas</a><a href="#install">Instalar app</a></nav>
 <div class="layout">
-<section class="panel">
+<section class="panel" id="calculator">
 <h2>Calculadora de desniveles</h2>
 <label for="preset">Aplicación</label>
 <select id="preset">
@@ -117,7 +123,7 @@ td:first-child{overflow-wrap:anywhere} .pair{gap:8px}
 <small>Seleccioná una fila para calcular. Una línea por metro equivale a 1 mm/m (1 ‰).</small>
 <label for="filter">Buscar aplicación</label>
 <input id="filter" placeholder="Ej. cubierta, sanitaria, rampa">
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Aplicación</th>
@@ -129,22 +135,114 @@ td:first-child{overflow-wrap:anywhere} .pair{gap:8px}
 </thead>
 <tbody id="rows">
 </tbody>
-</table>
-<footer>Valores orientativos, no mínimos normativos verificados para Bolivia. Verificar diámetros, cálculo hidráulico, normativa de accesibilidad y especificaciones del fabricante. El colector pluvial es horizontal; una bajante vertical no se expresa en porcentaje.</footer>
+</table></div>
+<footer>La tabla combina ejemplos orientativos y referencias documentales identificadas. Para terrazas, consultá los alcances y fuentes abajo. Para otros usos, verificá cálculo hidráulico, accesibilidad, normativa local y fabricante. El colector pluvial es horizontal; una bajante vertical no se expresa en porcentaje.</footer>
 </section>
 </div>
-<footer>FDC · Cálculos locales. Los datos ingresados quedan en este dispositivo.</footer>
+<div id="fdc-pipes">
+<style>
+#fdc-pipes{--p-bg:var(--panel);--p-panel:var(--bg);--p-ink:var(--ink);--p-muted:var(--muted);--p-line:var(--line);--p-green:var(--accent);--p-red:#b33f34;color:var(--ink);margin-top:20px;border:1px solid var(--line);border-radius:20px}body.dark #fdc-pipes{--p-red:#ff9d92}
+#fdc-pipes *{box-sizing:border-box}#fdc-pipes .app{background:var(--p-bg);padding:22px;border-radius:20px}#fdc-pipes h2{font-size:22px;font-weight:600;margin:0 0 4px}#fdc-pipes .sub{color:var(--p-muted);font-size:13px}#fdc-pipes .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}#fdc-pipes label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--p-muted)}#fdc-pipes input,#fdc-pipes select,#fdc-pipes button{font:inherit;color:var(--p-ink);background:var(--p-panel);border:1px solid var(--p-line);border-radius:9px;padding:10px;min-width:0;width:100%}#fdc-pipes button{width:auto;cursor:pointer}#fdc-pipes .full{grid-column:1/-1}#fdc-pipes .result{background:var(--p-panel);border-radius:14px;padding:16px;display:grid;gap:8px}#fdc-pipes .result strong{font-size:23px;font-weight:600}#fdc-pipes .diagram{width:100%;height:300px;display:block;margin:12px 0}#fdc-pipes .diagram text{fill:var(--p-ink);font:12px system-ui,sans-serif}#fdc-pipes .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#fdc-pipes .foot{font-size:12px;color:var(--p-muted);margin-top:12px}#fdc-pipes .mini{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}@media(max-width:460px){#fdc-pipes .fields{grid-template-columns:1fr}#fdc-pipes .app{padding:14px}}
+</style>
+<div class="app">
+<h2>Tuberías y cielo falso</h2><div class="sub">FDC · Tramo recto descendente · Comprobación de espacio</div>
+<div class="fields">
+<label class="full">Tubo de referencia<select id="pipe-preset"><option value="custom">Diámetro personalizado</option><option value="40">PVC desagüe / ventilación · DN 40</option><option value="50.7">PVC desagüe / ventilación · DN 50</option><option value="75.5">PVC desagüe / ventilación · DN 75</option><option value="101.6">PVC desagüe / ventilación · DN 100</option><option value="150">PVC desagüe / ventilación · DN 150</option></select></label>
+<label>Hueco losa → cara superior del cielo (cm)<input id="pipe-h" type="number" inputmode="decimal" min="1" max="300" step="any" value="30"></label>
+<label>Diámetro exterior real (mm)<input id="pipe-d" type="number" inputmode="decimal" min="1" max="1000" step="any" value="70"></label>
+<label>Longitud horizontal (m)<input id="pipe-l" type="number" inputmode="decimal" min="0" max="100" step="any" value="8"></label>
+<label>Pendiente descendente (%)<input id="pipe-s" type="number" inputmode="decimal" min="0" max="10" step="any" value="2"></label>
+<label>Separación inicial losa → parte alta del tubo (cm)<input id="pipe-g" type="number" inputmode="decimal" min="0" max="100" step="any" value="0"></label>
+<label>Reserva sobre cielo: perfilería / montaje (cm)<input id="pipe-r" type="number" inputmode="decimal" min="0" max="100" step="any" value="0"></label>
+</div>
+<div class="mini"><span id="pipe-equiv"></span><span id="pipe-axis"></span></div>
+<svg id="pipe-svg" class="diagram" role="img" aria-label="Corte longitudinal de tubo entre losa y cielo falso"></svg>
+<div class="result" aria-live="polite"><strong id="pipe-status"></strong><div id="pipe-detail"></div><div id="pipe-max" class="sub"></div></div>
+<div class="actions"><button type="button" id="pipe-copy">Copiar cálculo</button><button type="button" id="pipe-fit">Ejemplo que cabe · 8 m</button><button type="button" id="pipe-clash">Ejemplo que sobresale · 12 m</button></div>
+<div class="foot">Esquema con escala vertical ampliada. Diámetro usado como altura vertical aproximada para pendientes pequeñas. 1 línea = 1 mm.  Sin codos, uniones, aislamiento ni cruces. Referencias de tubo PVC Tigre Bolivia; diámetro exterior editable. Son referencias de una línea comercial, no diámetros universales por DN. Usos generales: desagüe sanitario y ventilación; la selección por artefacto, caudal y pendiente requiere dimensionamiento sanitario. Una tubería de agua a presión puede comprobarse con diámetro personalizado, pero su pendiente no se dimensiona aquí. Con hueco de 30 cm y tubo de 70 mm pegado a la losa, el eje inicia a 3,5 cm bajo losa (26,5 cm sobre cielo), y el borde inferior a 7 cm bajo losa. La reserva representa el espacio ocupado por perfilería y montaje sobre el cielo. <a href="https://tigrecombr-prod.s3.amazonaws.com/tigre.com.bo/files/catalogos-tecnicos/2019-09/Linea%20Desague.pdf" target="_blank" rel="noopener">Catálogo de referencia</a>.</div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('fdc-pipes'),get=id=>root.querySelector('#pipe-'+id),keys=['h','d','l','s','g','r'];
+const fmt=n=>Number(n.toFixed(2)).toLocaleString('es-BO');
+function values(){return Object.fromEntries(keys.map(k=>[k,Number(get(k).value)]))}
+function draw(){
+ get('copy').textContent='Copiar cálculo';get('copy').disabled=!valid();
+ const v=values(),{h,d,l,s,g,r}=v;
+ if(keys.some(k=>get(k).value===''||!get(k).checkValidity())){get('status').textContent='Revisá los valores ingresados';get('detail').textContent='Usá valores positivos o cero dentro de los límites de cada campo.';get('max').textContent='';get('svg').innerHTML='';get('axis').textContent='';get('equiv').textContent='';get('status').style.color='var(--p-red)';return}
+ const clean=n=>Math.abs(n)<1e-9?0:n;const dia=d/10,drop=l*s,lower=g+dia+drop,free=clean(h-lower),usable=clean(free-r),max=clean(h-r-g-dia),limit=s>0?Math.max(0,max/s):null;
+ get('equiv').textContent=fmt(s*10)+'‰ · '+fmt(s*10)+' por mil · '+fmt(s*10)+' '+(s*10===1?'línea':'líneas')+' por metro';
+ get('axis').textContent='Eje inicial: '+fmt(g+dia/2)+' cm bajo losa · '+fmt(h-g-dia/2)+' cm sobre cielo';
+ get('status').textContent=free<0?'Sobresale '+fmt(-free)+' cm del hueco':usable<0?'Cabe el tubo; faltan '+fmt(-usable)+' cm de reserva':usable===0?'Justo en el límite de la reserva':'Cabe · margen útil '+fmt(usable)+' cm';
+ get('status').style.color=usable<0?'var(--p-red)':'var(--p-green)';
+ get('detail').textContent='Caída: '+fmt(drop)+' cm · Holgura tubo–cielo al final: '+fmt(free)+' cm';
+ get('max').textContent=max<0?'El tubo y la reserva no caben ni al inicio.':s===0?'Sin caída: la longitud no cambia la holgura geométrica.':'Longitud máxima geométrica con esta reserva: '+fmt(limit)+' m';
+ const svg=get('svg'),w=Math.max(260,svg.clientWidth||640),x1=24,x2=w-24,top=48,bottom=245,scale=(bottom-top)/Math.max(h+5,lower+5),y=n=>top+n*scale,cy=y(h),b0=y(g+dia),b1=y(lower),a0=y(g),a1=y(g+drop),mid0=y(g+dia/2),mid1=y(g+dia/2+drop);
+ svg.setAttribute('viewBox',`0 0 ${w} 300`);
+ const cross=drop>0?(h-g-dia)/drop:2,cx=x1+Math.max(0,Math.min(1,cross))*(x2-x1);
+ svg.innerHTML=`<title>Tubo de ${fmt(d)} mm en hueco de ${fmt(h)} cm</title><desc>${get('status').textContent}. ${get('detail').textContent}. Escala vertical ampliada.</desc>
+ <defs><clipPath id="fdc-below"><rect x="0" y="${cy}" width="${w}" height="300"/></clipPath></defs>
+ <rect x="${x1}" y="${top-14}" width="${x2-x1}" height="14" fill="var(--p-line)"/><text x="${x1}" y="22">Cara inferior de losa</text>
+ ${r>0?`<rect x="${x1}" y="${y(h-r)}" width="${x2-x1}" height="${r*scale}" fill="var(--p-line)" opacity=".4"/>`:''}
+ <polygon points="${x1},${a0} ${x2},${a1} ${x2},${b1} ${x1},${b0}" fill="var(--p-green)" opacity=".5"/>
+ <polygon points="${x1},${a0} ${x2},${a1} ${x2},${b1} ${x1},${b0}" fill="var(--p-red)" clip-path="url(#fdc-below)"/>
+ <line x1="${x1}" y1="${mid0}" x2="${x2}" y2="${mid1}" stroke="var(--p-ink)" stroke-dasharray="5 4"/>
+ <line x1="${x1}" y1="${cy}" x2="${x2}" y2="${cy}" stroke="var(--p-ink)" stroke-width="2"/>
+ <text x="${x1}" y="${cy+18}">Cara superior del cielo falso</text>
+ ${free<0&&cross>=0?`<circle cx="${cx}" cy="${cy}" r="4" fill="var(--p-red)"/>`:''}
+ <text x="${x1}" y="278">Inicio · 0 m</text><text x="${x2}" y="278" text-anchor="end">Final · ${fmt(l)} m</text>`;
+}
+function valid(){return keys.every(k=>get(k).value!==''&&get(k).checkValidity())}
+function save(){if(!valid())return;try{localStorage.setItem('fdc-pipes',JSON.stringify({...values(),preset:get('preset').value}))}catch(e){}}
+function restore(){try{const v=JSON.parse(localStorage.getItem('fdc-pipes'));if(v){keys.forEach(k=>{if(Number.isFinite(v[k]))get(k).value=v[k]});get('preset').value=['40','50.7','75.5','101.6','150'].includes(v.preset)&&Number(v.preset)===v.d?v.preset:'custom'}}catch(e){}draw()}
+keys.forEach(k=>get(k).addEventListener('input',()=>{if(k==='d')get('preset').value='custom';draw();save()}));
+get('preset').addEventListener('change',()=>{if(get('preset').value!=='custom')get('d').value=get('preset').value;draw();save()});
+for(const [id,len]of [['fit',8],['clash',12]])get(id).onclick=()=>{Object.entries({h:30,d:70,l:len,s:2,g:0,r:0}).forEach(([k,v])=>get(k).value=v);get('preset').value='custom';draw();save()};
+get('copy').onclick=async()=>{if(!valid())return;const v=values();const text=`FDC · Tuberías y cielo falso\nHueco: ${fmt(v.h)} cm; diámetro exterior: ${fmt(v.d)} mm; recorrido: ${fmt(v.l)} m; pendiente: ${fmt(v.s)}% (${fmt(v.s*10)} por mil).\nSeparación superior: ${fmt(v.g)} cm; reserva inferior: ${fmt(v.r)} cm.\n${get('axis').textContent}\n${get('detail').textContent}\n${get('status').textContent}\n${get('max').textContent}\nTramo recto; sin accesorios, aislamiento ni cruces.`;try{await navigator.clipboard.writeText(text);get('copy').textContent='Copiado'}catch(e){prompt('Copiá el cálculo:',text)}};
+restore();if(typeof ResizeObserver!=='undefined')new ResizeObserver(draw).observe(get('svg'));else window.addEventListener('resize',draw);
+
+})();
+</script>
+</div>
+
+<section class="panel section-gap reading" id="terraces">
+<h2>Terrazas con porcelanato adherido</h2>
+<p>Compará el desnivel hasta la rejilla. La pendiente del piso, la de la impermeabilización y la del canal son decisiones distintas.</p>
+<label for="terrace-length">Recorrido horizontal máximo del agua (m)</label>
+<input id="terrace-length" type="number" inputmode="decimal" min="0" max="1000" step="any" value="12.85">
+<div id="terrace-results" class="terrace-cards" aria-live="polite"></div>
+<p class="notice"><strong>0,5 % no es una recomendación general.</strong> En porcelanato adherido exterior queda por debajo del 1 % de la edición RENISDA consultada y de las indicaciones de los fabricantes citados. Calcular el desnivel no acredita el funcionamiento ni el cumplimiento de una solución.</p>
+<details open><summary>Cómo elegir el criterio</summary>
+<ul>
+<li><strong>Norma local:</strong> RENISDA, edición julio 2011, §3.6, punto 4, página impresa 271: terrazas y patios hacia sumideros o rejillas, mínimo 1 %. Confirmá la edición y las exigencias aplicables con el municipio / EPSA. <a href="https://sihita.org/wp-content/uploads/2022/05/REG-Ins-Sanitarias-jul2011.pdf#page=272" target="_blank" rel="noopener">Consultar RENISDA</a>.</li>
+<li><strong>Revestimiento:</strong> Century indica al menos 1,5 % para exteriores y exige formar la pendiente en el soporte. <a href="https://www.century-ceramica.it/en/area-tecnica/" target="_blank" rel="noopener">Instrucciones Century</a>. El sistema de balcón A.1 de Schlüter requiere soporte con 1,5–2 %: <a href="https://eu.schluter.com/en-DE/balcony-assembly-a-1-covering-assembly-with-bonded-waterproofing-10201.html" target="_blank" rel="noopener">sistema y alcance</a>. Estas condiciones no se trasladan automáticamente a otros productos.</li>
+<li><strong>Textura y ejecución:</strong> el acabado antideslizante no permite reducir por sí solo la pendiente. No se identificó una corrección universal por vetas de madera. Evaluá una muestra del producto, dirección del relieve, juntas, cejas y tolerancias; verificá el escurrimiento en un paño de prueba.</li>
+<li><strong>Recorrido y drenaje:</strong> acortar la distancia hasta una rejilla permite aumentar la pendiente manteniendo el desnivel. Una rejilla lineal ayuda a ordenar los paños, pero no sustituye el cálculo de lluvia, captación, salidas y reboses.</li>
+<li><strong>Uso y sistema:</strong> coordiná accesibilidad, umbrales y mobiliario. El piso elevado sobre soportes permite otra geometría superficial; su impermeabilización inferior sigue necesitando drenaje propio.</li>
+</ul></details>
+<p class="source-note">Referencias revisadas el 11/12/2026. Herramienta de comparación geométrica: no dimensiona caudal, cargas ni espesores constructivos. Las experiencias de obra con 0,5–1 % no equivalen a aprobación normativa o del fabricante.</p>
+</section>
+<section class="panel section-gap reading" id="install">
+<h2>Instalar y usar sin conexión</h2>
+<button id="install-button" type="button" hidden>Instalar Pendientes</button>
+<p id="install-status" aria-live="polite"></p>
+<p><strong>iPhone / iPad:</strong> abrí esta dirección en Safari → Compartir → Agregar a pantalla de inicio. Activá «Abrir como app web» si aparece.</p>
+<p><strong>Android:</strong> abrí en Chrome → menú ⋮ → Instalar aplicación o Agregar a pantalla principal. Si aparece el botón de instalación arriba, también podés usarlo.</p>
+<p>Abrí la app con internet y esperá <strong>«✓ Disponible sin conexión»</strong>. La calculadora, tuberías y los criterios resumidos quedan disponibles; los enlaces a fuentes externas requieren conexión. Al volver con internet se buscan actualizaciones.</p>
+<p><a href="https://martinfdc.github.io/fdc-pendientes/">martinfdc.github.io/fdc-pendientes/</a></p>
+</section>
+<footer>FDC · v1.4 · Cálculos locales. Los datos ingresados quedan en este dispositivo.</footer>
 </main>
 <script>
 const data=[['Calle muy suave',.1],
 ['Calle suave',.2],
 ['Canaleta pluvial',.5],
 ['Colector pluvial horizontal',1],
-['Cubierta plana (mín. orientativo)',1.5],
-['Cubierta plana (recomendada)',2],
+['Exterior cerámico · Century (ver alcance)',1.5],
+['Cubierta plana · ejemplo, verificar sistema',2],
 ['Tubería sanitaria horizontal',2],
 ['Piso de ducha',2],
-['Terraza exterior',2],
+['Terraza / patio · RENISDA 2011 §3.6, punto 4',1],
 ['Pendiente transversal de calle',2.5],
 ['Rampa peatonal suave',5],
 ['Rampa accesible (ver normativa)',8],
@@ -168,7 +266,7 @@ $('obra').textContent=mil+' por mil · '+mil+(Math.abs(r*1000)===1?' línea':' l
 $('meters').textContent=f(h)+' m';
 $('mm').textContent=f(h*1000)+' mm';
 $('factor').textContent=f(r);
-$('equiv').textContent=f(r*1000)+'‰ · '+f(Math.atan(r)*180/Math.PI)+'°';
+$('equiv').textContent=f(r*1000)+'‰ ('+f(r*1000)+' por mil) · '+f(Math.atan(r)*180/Math.PI)+'°';
 $('final').textContent=f(b+h)+' m';
 $('per').textContent=f(r*1000)+' mm/m';
 $('height').textContent='Δh '+f(h)+' m';
@@ -183,7 +281,7 @@ function choose(i){$('preset').value=i;last='pct';
 $('unit').value=last;
 $('slope').value=data[i][1];calc()}$('preset').innerHTML=data.map((x,i)=>`<option value="${i}">${x[0]} · ${f(x[1])}%</option>`).join('')+'<option value="custom">Personalizada</option>';
 $('preset').onchange=()=>{if($('preset').value!=='custom')choose(Number($('preset').value))};function rows(){let q=$('filter').value.toLowerCase();
-$('rows').innerHTML=data.map((x,i)=>x[0].toLowerCase().includes(q)?`<tr tabindex="0" data-i="${i}"><td>${x[0]}</td><td>${f(x[1])}</td><td>${f(x[1]*10)}</td><td>${f(x[1]/100)}</td><td>${f(x[1]*10)}</td></tr>`:'').join('');
+$('rows').innerHTML=data.map((x,i)=>x[0].toLowerCase().includes(q)?`<tr tabindex="0" data-i="${i}"><td>${x[0]}</td><td>${f(x[1])}</td><td>${f(x[1]*10)}‰<span class="colloquial">${f(x[1]*10)} por mil</span></td><td>${f(x[1]/100)}</td><td>${f(x[1]*10)}<span class="colloquial">${f(x[1]*10)} ${x[1]*10===1?'línea':'líneas'} por metro</span></td></tr>`:'').join('');
 $('rows').querySelectorAll('tr').forEach(t=>{t.onclick=()=>choose(+t.dataset.i);t.onkeydown=e=>{if(e.key==='Enter')choose(+t.dataset.i)}})}$('filter').oninput=rows;for(let id of ['dist','base','direction'])$(id).oninput=calc;
 $('slope').oninput=()=>{$('preset').value='custom';calc()};
 $('unit').onchange=()=>{let r=ratio(),bad=$('slope').value===''||(last==='deg'&&Math.abs(+$('slope').value)>=90);last=$('unit').value;
@@ -191,5 +289,8 @@ if(bad){$('slope').value='';calc();return}$('slope').value=Number((last==='pct'?
 $('theme').onclick=()=>{document.body.classList.toggle('dark');try{localStorage.setItem('fdc-theme',document.body.classList.contains('dark')?'dark':'light')}catch(e){}};try{if(localStorage.getItem('fdc-theme')==='dark')document.body.classList.add('dark')}catch(e){}$('copy').onclick=async()=>{if(!summary)return;try{await navigator.clipboard.writeText(summary);
 $('copy').textContent='Copiado'}catch(e){prompt('Copiá el cálculo:',summary)}};rows();choose(3);
 </script>
+<script src="./terraces.js"></script>
 <script src="./offline.js"></script>
 </html>
+
+

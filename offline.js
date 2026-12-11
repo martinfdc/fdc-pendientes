@@ -26,9 +26,13 @@
   }
   const sw = navigator.serviceWorker;
   if (!sw) { check(); return; }
+  let registration;
+  const update = () => registration?.update().catch(() => {});
   sw.addEventListener('controllerchange', () => check(true));
   function start() {
-    sw.register('./sw.js', {updateViaCache:'none'}).then(() => {
+    sw.register('./sw.js', {updateViaCache:'none'}).then(result => {
+      registration = result;
+      update();
       if (sw.controller) check(true);
       else {
         const timeout = setTimeout(() => check(), 12000);
@@ -36,13 +40,14 @@
       }
     }).catch(() => check());
   }
-  label.onclick = () => sw.controller ? check(true) : start();
-  addEventListener('online', () => check(true));
+  label.onclick = () => { if (sw.controller) { check(true); update(); } else start(); };
+  addEventListener('online', () => { check(true); update(); });
   addEventListener('offline', () => check());
   addEventListener('pageshow', () => { if (sw.controller) check(); });
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) check(true);
+    if (!document.hidden) { check(true); update(); }
   });
   setInterval(() => { if (!document.hidden && sw.controller) check(); }, 60000);
   start();
 })();
+
